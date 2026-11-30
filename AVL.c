@@ -168,9 +168,12 @@ pArbre faireAVL(FILE *fichier) {
     pArbre a = NULL;
     Victime vic;
     int ligne;
-
     while ((ligne = recup_ligne(fichier, &vic)) != 0) {
+        if(ligne == 1){
         arbre = insererAVL(a, vic);
+        }
+        else{
+        }
     }
     return arbre;
 }
