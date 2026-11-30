@@ -2,7 +2,7 @@
 #include "Age.h"
 #include "Annee.h"
 
-int main(int argc, char *argv[]{
+int main(int argc, char *argv[]){
 
     if(strcmp(argv[1], "YEAR_DATA") == 0){
         FILE *f = fopen ("cy_crash_tech_small_shuffled.csv", "r");
