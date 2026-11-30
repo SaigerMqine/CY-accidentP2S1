@@ -163,3 +163,14 @@ pArbre reequilibrer(pArbre a){
     }
     return a;
 }
+
+pArbre faireAVL(FILE *fichier) {
+    pArbre a = NULL;
+    Victime vic;
+    int ligne;
+
+    while ((ligne = recup_ligne(fichier, &vic)) != 0) {
+        arbre = insererAVL(a, vic);
+    }
+    return arbre;
+}
