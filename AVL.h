@@ -29,11 +29,18 @@ typedef struct Arbre{
 typedef Arbre *pArbre;
 
 
-pArbre creerArbre(int a);
+pVic creerVictime(Victime vic);
+pVehicule creerVehicule(Victime vic);
+pArbre creerArbre(Victime vic);
 pArbre RotationGauche(pArbre a);
 pArbre RotationDroite(pArbre a);
-int insertABR(pArbre a, int e);
-void parcoursPrefixe(pArbre a);
+void insererVictime(pVehicule v, Victime vic);
+void insererVehicule(pArbre a, Victime vic);
+pArbre insererAVL(pArbre a, Victime vic);
 pArbre DoubleRotationDroite(pArbre a);
 pArbre DoubleRotationGauche(pArbre a);
-void parcoursLargeur(pArbre a);
+int hauteur(pArbre a);
+int calcul_equilibre(pArbre a);
+void maj_equilibre(pArbre a);
+pArbre reequilibrer(pArbre a);
+pArbre faireAVL(FILE *fichier);
