@@ -1,3 +1,8 @@
+#ifndef FCOMMUNES_H
+#define FCOMMUNES_H
+#include <stdio.h>
+#include <stdlib.h>
+
 typedef struct{
   int annee;  
   int idCollision;
@@ -15,6 +20,8 @@ typedef struct{
 
 int lire_ligne(File *file, victime *victime);
 int verifint();
+
+#endif
 
 //Affichage commun//
 
