@@ -1,5 +1,8 @@
+#ifndef AVL_H
+#define AVL_H
 #include <stdio.h>
 #include <stdlib.h>
+#include "fcommunes.h"
 
 typedef struct Vic{
     int age;
@@ -44,3 +47,6 @@ int calcul_equilibre(pArbre a);
 void maj_equilibre(pArbre a);
 pArbre reequilibrer(pArbre a);
 pArbre faireAVL(FILE *fichier);
+void parcoursPrefixe(pArbre a);
+
+#endif
