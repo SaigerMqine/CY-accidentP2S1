@@ -1,3 +1,5 @@
+#include "fcommunes.h"
+
 int recup_ligne(FILE* f, Victime* victime){
 	char ligne[512];
 	if(fgets(ligne, sizeof(ligne), f) == NULL){
