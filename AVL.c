@@ -183,7 +183,7 @@ pArbre faireAVL(FILE *fichier){
 
 void parcoursPrefixe(pArbre a){
     if(a != NULL){
-        printf("%d ", a->yearId);
+        printf("%lld ", a->yearId);
         parcoursPrefixe(a->fg);
         parcoursPrefixe(a->fd);
     }
