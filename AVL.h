@@ -6,7 +6,8 @@
 
 typedef struct Vic{
     int age;
-    int type;
+    int genre;
+    int gravite;
     struct Vic* suivant;
 }Vic;
 
@@ -48,5 +49,7 @@ void maj_equilibre(pArbre a);
 pArbre reequilibrer(pArbre a);
 pArbre faireAVL(FILE *fichier);
 void parcoursPrefixe(pArbre a);
+void afficherAccident(pArbre a, int annee, int id);
+pArbre rechercheAVL(pArbre a, int annee, int id);
 
 #endif
