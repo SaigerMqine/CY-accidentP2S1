@@ -22,7 +22,7 @@ typedef struct Vehicule{
 typedef Vehicule* pVehicule;
 
 typedef struct Arbre{
-    long yearId;
+    long long yearId;
     int equilibre;
     pVehicule vehicules;
     struct Arbre *fg;
