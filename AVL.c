@@ -6,7 +6,8 @@ pVic creerVictime(Victime vic) {        //crée une victime
         exit(1);
     }
     nouv->age = vic.age;
-    nouv->type = vic.type;
+    nouv->gravite = vic.gravite
+    nouv->genre = vic.genre;
     nouv->suivant = NULL;
     return nouv;
 }
@@ -188,3 +189,73 @@ void parcoursPrefixe(pArbre a){
         parcoursPrefixe(a->fd);
     }
 }
+
+pArbre rechercheAVL(pArbre a, int annee, int id){
+	if(a == NULL){
+		printf("L'accident recherché n'existe pas");
+		return NULL;
+	}
+    long long cle = (long long)annee*100000000LL + id;
+    if(a->yearId == cle){
+         return a;
+    }
+    if (cle < a->yearId){
+        return rechercheAVL(a->fg, annee, id);
+    }
+    return rechercheAVL(a->fd, annee, id);
+    
+}
+
+void afficherAccident(pArbre a, int annee, int id){
+    if(a == NULL){
+		exit(10);
+	}
+	printf("┌───────────────────────────────────┐\n");
+	printf("│%d      Id %d                     │\n│                                   │\n", annee, id);
+	pArbre temp = a;
+	pVehicule vtmp = temp->vehicules;
+	int n = 1;
+	int c = 1;
+	while(vtmp != NULL){
+		printf("├───────────────────────────────────┤\n");
+	    printf("│Vehicule %d:", n);
+	    pVic victemp = vtmp->victimes;
+		int saut = 0;
+	    while(victemp != NULL){
+		printf("-Victime %d    ", c);
+	        printf("%d ans\n│	", victemp->age);
+	        if(victemp->genre == 1){
+	            printf("masculin\n│          ");
+	        }
+	        else if(victemp->genre == 2){
+	            printf("feminin\n│          ");
+	        }
+	        else{
+	            printf("genre non renseigné\n│          ");
+	        }
+	        if(victemp->gravite == 1){
+	            printf("indemne\n│          ");
+	        }
+	        else if(victemp->gravite == 2){
+	            printf("tué\n│");
+	        }
+	        else if(victemp->gravite == 3){
+	            printf("blessé grave\n│");
+	        }
+	        else{
+	            printf("blessé léger\n│");
+	        }
+		printf("\n│            ");
+	        c = c+1;
+	        victemp = victemp->suivant;
+	    }
+		n = n+1;
+		saut = saut + 1;
+		vtmp = vtmp->suivant;
+	}
+	printf("\n└───────────────────────────────────┘\n");
+}
+
+/*
+─ / │ / ┌ / ┐ / └ / ┘ / ├ / ┤ / ┬ / ┴ / ┼
+*/
