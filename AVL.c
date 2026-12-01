@@ -28,7 +28,7 @@ pArbre creerArbre(Victime vic){         //crée un noeud et rentre premier vehic
     if(n == NULL){
         exit(1);
     }
-    n->yearId = (vic.annee * 100000000) + vic.idCollision;
+    n->yearId = (long long)(vic.annee * 100000000LL) + vic.idCollision;
     n->vehicules = creerVehicule(vic);
     n->equilibre = 0;
     n->fg = NULL;
@@ -77,7 +77,7 @@ pArbre insererAVL(pArbre a, Victime vic){
         return creerArbre(vic);
     }
     pArbre temp = a;
-    if(temp->yearId == (vic.annee * 100000000) + vic.idCollision){
+    if(temp->yearId == (long long)(vic.annee * 100000000LL) + vic.idCollision){
         pVehicule vtmp = temp->vehicules;
         while(vtmp != NULL){
             if(vtmp->ID == vic.idVehicule){
@@ -89,10 +89,10 @@ pArbre insererAVL(pArbre a, Victime vic){
         insererVehicule(a, vic);
         return a;
     }
-    if(temp->yearId > (vic.annee * 100000000) + vic.idCollision){
+    if(temp->yearId > (long long)(vic.annee * 100000000LL) + vic.idCollision){
             temp->fg = insererAVL(temp->fg, vic);
     }
-    if(temp->yearId < (vic.annee * 100000000) + vic.idCollision){
+    if(temp->yearId < (long long)(vic.annee * 100000000LL) + vic.idCollision){
         temp->fd = insererAVL(temp->fd, vic);
     }
     return reequilibrer(temp);
