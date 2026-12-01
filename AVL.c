@@ -1,6 +1,8 @@
+#include "AVL.h"
+
 pVic creerVictime(Victime vic) {        //crée une victime
     pVic nouv = malloc(sizeof(Vic));
-    if(v == NULL){
+    if(nouv == NULL){
         exit(1);
     }
     nouv->age = vic.age;
@@ -11,7 +13,7 @@ pVic creerVictime(Victime vic) {        //crée une victime
 
 pVehicule creerVehicule(Victime vic) {        //crée un vehicule et rentre premiere victime
     pVehicule nouv = malloc(sizeof(Vehicule));
-    if(v == NULL){
+    if(nouv == NULL){
         exit(1);
     }
     nouv->ID = vic.idVehicule;
@@ -79,12 +81,12 @@ pArbre insererAVL(pArbre a, Victime vic){
         pVehicule vtmp = temp->vehicules;
         while(vtmp != NULL){
             if(vtmp->ID == vic.idVehicule){
-                vtmp->victimes = insererVictime(vtmp->victimes, vic);
+                insererVictime(vtmp, vic);
                 return a;
             }
             vtmp = vtmp->suivant;
         }
-        a->vehicules = insererVehicule(a, vic);
+        insererVehicule(a, vic);
         return a;
     }
     if(temp->yearId > (vic.annee * 100000000) + vic.idCollision){
@@ -138,6 +140,7 @@ int calcul_equilibre(pArbre a){
 void maj_equilibre(pArbre a){
     if(a != NULL){
         a->equilibre = calcul_equilibre(a);
+    }
 }
 
 pArbre reequilibrer(pArbre a){
@@ -164,16 +167,24 @@ pArbre reequilibrer(pArbre a){
     return a;
 }
 
-pArbre faireAVL(FILE *fichier) {
+pArbre faireAVL(FILE *fichier){
     pArbre a = NULL;
     Victime vic;
     int ligne;
     while ((ligne = recup_ligne(fichier, &vic)) != 0) {
         if(ligne == 1){
-        arbre = insererAVL(a, vic);
+        a = insererAVL(a, vic);
         }
         else{
         }
     }
-    return arbre;
+    return a;
+}
+
+void parcoursPrefixe(pArbre a){
+    if(a != NULL){
+        printf("%d ", a->yearId);
+        parcoursPrefixe(a->fg);
+        parcoursPrefixe(a->fd);
+    }
 }
