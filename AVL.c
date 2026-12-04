@@ -6,7 +6,7 @@ pVic creerVictime(Victime vic) {        //crée une victime
         exit(1);
     }
     nouv->age = vic.age;
-    nouv->gravite = vic.gravite
+    nouv->gravite = vic.gravite;
     nouv->genre = vic.genre;
     nouv->suivant = NULL;
     return nouv;
