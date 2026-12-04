@@ -56,7 +56,7 @@ void afficherMenuAnnee(DonneesAnnee tab[]){
   do{
     printf("Saisir une annee a consulter (2005-2024) ou 0 pour quitter :\n");
     if( scanf(" %d", &annee) != 1){
-      printf(ROUGE"Erreur : veuillez saisir un nombre.\n");
+      printf(ROUGE"Erreur : veuillez saisir un nombre.\n" RESET );
       annee = -1;
       while (getchar() != '\n');
     }
