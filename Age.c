@@ -8,17 +8,17 @@ ChainonAge *creerChainonAge(int age) {
   nouveau->age = age;
   nouveau->suivant = NULL;
 
-  nouveau->conducteur->homme = 0;
-  nouveau->conducteur->femme = 0;
-  nouveau->conducteur->autre = 0;
+  nouveau->conducteur.homme = 0;    //->quand pointeur vers la structure et . quand directement dans la structre
+  nouveau->conducteur.femme = 0;
+  nouveau->conducteur.autre = 0;
 
-  nouveau->passager->homme = 0;
-  nouveau->passager->femme = 0;
-  nouveau->passager->autre = 0;
+  nouveau->passager.homme = 0;
+  nouveau->passager.femme = 0;
+  nouveau->passager.autre = 0;
 
-  nouveau->pieton->homme = 0;
-  nouveau->pieton->femme = 0;
-  nouveau->pieton->autre = 0;
+  nouveau->pieton.homme = 0;
+  nouveau->pieton.femme = 0;
+  nouveau->pieton.autre = 0;
   
   return nouveau;
 }
@@ -43,32 +43,32 @@ int categorieAge(int age){    //Bonus par tranche d'age
   }
 }
 
-void compterVictime(ChainonAge *statAge, int genre, int typeUtilisateur){    //mets la victme dans la bonne cas (ex : femme piétonne)
-  if( typeUtilisateur = 1){
-    if(genre = 1){
-      ++statAge->conducteur->homme;
-    }else if(genre = 2){
-      ++statAge->conducteur->femme;
+void compterVictime(ChainonAge *statAge, int typeUtilisateur, int genre){    //mets la victme dans la bonne cas (ex : femme piétonne)
+  if( typeUtilisateur == 1){
+    if(genre == 1){
+      ++statAge->conducteur.homme;
+    }else if(genre == 2){
+      ++statAge->conducteur.femme;
     }else{
-      ++statAge->conducteur->autre;
+      ++statAge->conducteur.autre;
     }
-  }else if( typeUtilisateur = 2){
-    if(genre = 1){
-      ++statAge->passager->homme;
-    }else if(genre = 2){
-      ++statAge->passager->femme;
+  }else if( typeUtilisateur == 2){
+    if(genre == 1){
+      ++statAge->passager.homme;
+    }else if(genre == 2){
+      ++statAge->passager.femme;
     }else{
-      ++statAge->passager->autre;
+      ++statAge->passager.autre;
     }
-  }else{
-    if(genre = 1){
-      ++statAge->pieton->homme;
-    }else if(genre = 2){
-      ++statAge->pieton->femme;
+  }else if (typeUtilisateur == 3){
+    if(genre == 1){
+      ++statAge->pieton.homme;
+    }else if(genre == 2){
+      ++statAge->pieton.femme;
     }else{
-      ++statAge->pieton->autre;
+      ++statAge->pieton.autre;
     }
-  }
+  }else return;
 }
 
 
@@ -104,11 +104,17 @@ void ajouterAgeVictime(ChainonAge ** debut, Victime victime){    //Double pointe
 }
     
       
-afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre){
-  if
+void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre){
+  if(//utilisateur demande la pyramide globale
+    printf("Voici la pyramide des zges globale :");
+    printf(
+  else if(//utilisateur demande conducteur
+    if 
+  else if //utilisateur demande
+  
 }
 
-afficherPyramideAge(Chainon *debut, int filtreType, int filtreGenre){
+void afficherTrancheAge(Chainon *debut, int filtreType, int filtreGenre){
 }
     
 executeAge(){
