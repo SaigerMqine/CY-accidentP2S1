@@ -205,12 +205,15 @@ pArbre rechercheAVL(pArbre a, int annee, int id){
     
 }
 
-void afficherAccident(pArbre a, int annee, int id){
-    if(a == NULL){
+void afficherAccident(pArbre a){
+        if(a == NULL){
 		exit(10);
 	}
+	int annee = (int)(a->yearId / 100000000LL);
+        int id = (int)(a->yearId % 100000000LL);
 	printf("┌───────────────────────────────────┐\n");
-	printf("│%d      Id %d                     │\n│                                   │\n", annee, id);
+        printf("│%d      Id %d                     │\n", annee, id);
+        printf("│                                   │\n");
 	pArbre temp = a;
 	pVehicule vtmp = temp->vehicules;
 	int n = 1;
