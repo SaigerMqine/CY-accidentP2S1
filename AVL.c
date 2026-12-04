@@ -258,6 +258,37 @@ void afficherAccident(pArbre a){
 	printf("\n└───────────────────────────────────┘\n");
 }
 
+void menu(FILE* f){
+    printf("\n------------------------------------------------------------------\n");
+    printf("------------------------------------------------------------------\n");
+    printf("Bienvenue sur le mode CRASH_DATA\n");
+    
+    
+    printf("Construction de l'AVL...\n");
+    pArbre arbre = faireAVL(f);
+    fclose(f);
+    if (arbre == NULL) {
+        printf("L'AVL est vide.\n");
+        exit(11);
+    }
+    printf("Construction terminée.\n");
+    
+    int x, y;
+    
+    printf("Donnez l'année de l'accident a rechercher : ");
+    x = verifint();
+    while(x < 2005 || x > 2024){
+            printf("Cette année n'est pas dans les données\nChoisissez entre 2005 et 2024\n");
+            x = verifint();
+    }
+    printf("\nDonnez l'id de l'accident a rechercher : ");
+    y = verifint();
+    
+    pArbre cible = rechercheAVL(arbre, x, y);
+	
+    afficherAccident(cible);
+}
+
 /*
 ─ / │ / ┌ / ┐ / └ / ┘ / ├ / ┤ / ┬ / ┴ / ┼
 */
