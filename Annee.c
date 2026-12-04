@@ -15,7 +15,7 @@ void creationTableau(DonneesAnnee tab[]){
 int chargerDonnees(const char* nomFichier, DonneesAnnee tab[]){
   FILE *f = fopen(nomFichier, "r");
   if(f == NULL){
-    printf(ROUGE"Erreur, impossible d'ouvrir le fichier %s.\n", nomFichier);
+    printf(ROUGE"Erreur, impossible d'ouvrir le fichier %s.\n" RESET , nomFichier);
       return -1;
   }
 
@@ -71,10 +71,10 @@ void afficherMenuAnnee(DonneesAnnee tab[]){
         printf(BLEU"│ %-10d tues                   │\n", tab[indice].tues);
         printf(BLEU"│ %-10d blesses graves         │\n", tab[indice].graves);
         printf(BLEU"│ %-10d blesses legers         │\n", tab[indice].legers);
-        printf(BLEU"└───────────────────────────────────┘\n");
+        printf(BLEU"└───────────────────────────────────┘\n"RESET);
       }
       else if(annee!=0){
-      printf(ROUGE"Erreur : Saisir une annee entre (2005-2024).\n");
+      printf(ROUGE"Erreur : Saisir une annee entre (2005-2024).\n"RESET);
       }
     }
   }
