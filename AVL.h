@@ -25,6 +25,7 @@ typedef Vehicule* pVehicule;
 typedef struct Arbre{
     long long yearId;
     int equilibre;
+    int hauteur;
     pVehicule vehicules;
     struct Arbre *fg;
     struct Arbre *fd;
@@ -48,7 +49,6 @@ int calcul_equilibre(pArbre a);
 void maj_equilibre(pArbre a);
 pArbre reequilibrer(pArbre a);
 pArbre faireAVL(FILE *fichier);
-void parcoursPrefixe(pArbre a);
 void afficherAccident(pArbre a, int annee, int id);
 pArbre rechercheAVL(pArbre a, int annee, int id);
 
