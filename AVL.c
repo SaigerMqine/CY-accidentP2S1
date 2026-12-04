@@ -211,51 +211,73 @@ void afficherAccident(pArbre a){
 	}
 	int annee = (int)(a->yearId / 100000000LL);
         int id = (int)(a->yearId % 100000000LL);
-	printf("┌───────────────────────────────────┐\n");
-        printf("│%d      Id %d                     │\n", annee, id);
-        printf("│                                   │\n");
+	printf(BLEU "┌──────────────────────────────────────────────┐\n");
+	if(id > 99){
+                printf("│%d      Id %d                              │\n", annee, id);
+        }
+	if(id > 9){
+                printf("│%d      Id %d                               │\n", annee, id);
+        }
+        else{
+                printf("│%d      Id %d                                │\n", annee, id);
+        }
+        printf("│                                              │\n");
+        printf("├──────────────────────────────────────────────┤\n");
+        printf("├──────────────────────────────────────────────┤\n");
 	pArbre temp = a;
 	pVehicule vtmp = temp->vehicules;
 	int n = 1;
 	int c = 1;
 	while(vtmp != NULL){
-		printf("├───────────────────────────────────┤\n");
-	    printf("│Vehicule %d:", n);
+	    printf("│Vehicule %d: ", n);
 	    pVic victemp = vtmp->victimes;
 		int saut = 0;
 	    while(victemp != NULL){
 		printf("-Victime %d    ", c);
-	        printf("%d ans\n│	", victemp->age);
+		if(victemp->age < 10){
+	                printf("%d ans               │\n│             ", victemp->age);
+	        }
+	        if(victemp->age > 9){
+	                printf("%d ans              │\n│             ", victemp->age);
+	        }
 	        if(victemp->genre == 1){
-	            printf("masculin\n│          ");
+	            printf("             masculin            │\n│             ");
 	        }
 	        else if(victemp->genre == 2){
-	            printf("feminin\n│          ");
+	            printf("             feminin             │\n│             ");
 	        }
 	        else{
-	            printf("genre non renseigné\n│          ");
+	            printf("             genre non renseigné\n│          ");
 	        }
 	        if(victemp->gravite == 1){
-	            printf("indemne\n│          ");
+	            printf("             indemne             │\n");
+	            printf("│                                              │\n");
 	        }
 	        else if(victemp->gravite == 2){
-	            printf("tué\n│");
+	            printf("             tué                          │\n");
+	            printf("│                                              │\n");
 	        }
 	        else if(victemp->gravite == 3){
-	            printf("blessé grave\n│");
+	            printf("             blessé grave        │\n");
+	            printf("│                                              │\n");
 	        }
 	        else{
-	            printf("blessé léger\n│");
+	            printf("             blessé léger        │\n");
+	            printf("│                                              │\n");
 	        }
-		printf("\n│            ");
 	        c = c+1;
 	        victemp = victemp->suivant;
 	    }
-		n = n+1;
-		saut = saut + 1;
-		vtmp = vtmp->suivant;
+	    n = n+1;
+	    saut = saut + 1;
+	    vtmp = vtmp->suivant;
+	    if(vtmp != NULL){
+	            printf("│\n├──────────────────────────────────────────────┤\n");
+	    }
+	      
 	}
-	printf("\n└───────────────────────────────────┘\n");
+	printf("│                                              │\n");
+	printf("└──────────────────────────────────────────────┘\n"RESET);
 }
 
 void menu(FILE* f){
@@ -268,17 +290,17 @@ void menu(FILE* f){
     pArbre arbre = faireAVL(f);
     fclose(f);
     if (arbre == NULL) {
-        printf("L'AVL est vide.\n");
+        printf(ROUGE"L'AVL est vide.\n"RESET);
         exit(11);
     }
-    printf("Construction terminée.\n");
+    printf(VERT"Construction terminée.\n"RESET);
     
     int x, y;
     
     printf("Donnez l'année de l'accident a rechercher : ");
     x = verifint();
     while(x < 2005 || x > 2024){
-            printf("Cette année n'est pas dans les données\nChoisissez entre 2005 et 2024\n");
+            printf(ROUGE"\nCette année n'est pas dans les données\nChoisissez entre 2005 et 2024\n"RESET);
             x = verifint();
     }
     printf("\nDonnez l'id de l'accident a rechercher : ");
@@ -288,6 +310,7 @@ void menu(FILE* f){
 	
     afficherAccident(cible);
 }
+
 
 /*
 ─ / │ / ┌ / ┐ / └ / ┘ / ├ / ┤ / ┬ / ┴ / ┼
