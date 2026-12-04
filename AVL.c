@@ -117,18 +117,9 @@ pArbre DoubleRotationGauche(pArbre a){
     return a;
 }
 
-int hauteur(pArbre a){
-    if(a == NULL){
-        return 0;
-    }
-    int hg = hauteur(a->fg);
-    int hd = hauteur(a->fd);
-    if(hg > hd){
-        return 1 + hg;
-    }
-    else{
-        return 1 + hd;
-    }
+int hauteur(pArbre a) {
+    if (a == NULL) return 0;
+    return a->hauteur;
 }
 
 int calcul_equilibre(pArbre a){
@@ -138,10 +129,18 @@ int calcul_equilibre(pArbre a){
     return hauteur(a->fd) - hauteur(a->fg);
 }
 
-void maj_equilibre(pArbre a){
-    if(a != NULL){
-        a->equilibre = calcul_equilibre(a);
+void maj_equilibre(pArbre a) {
+    if (a == NULL) return;
+
+    int hg = hauteur(a->fg);
+    int hd = hauteur(a->fd);
+    if(hg < hd){
+        a->hauteur = 1 + hd;
     }
+    else{
+        a->hauteur = 1 + hg;
+    }
+    a->equilibre = hd - hg;
 }
 
 pArbre reequilibrer(pArbre a){
