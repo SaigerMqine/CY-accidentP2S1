@@ -49,7 +49,8 @@ int calcul_equilibre(pArbre a);
 void maj_equilibre(pArbre a);
 pArbre reequilibrer(pArbre a);
 pArbre faireAVL(FILE *fichier);
-void afficherAccident(pArbre a, int annee, int id);
+void afficherAccident(pArbre a);
 pArbre rechercheAVL(pArbre a, int annee, int id);
+void menu(FILE* f);
 
 #endif
