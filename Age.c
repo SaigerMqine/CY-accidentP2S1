@@ -74,6 +74,7 @@ void compterVictime(ChainonAge *statAge, int typeUtilisateur, int genre){    //m
 
 
 
+
 void ajouterAgeVictime(ChainonAge ** debut, Victime victime){    //Double pointeur car la tête de liste peut changer (ex : l'age de la victime est inférieur à celui des victimes précedentes)
      //Verifier si age est un entier?//
   ChainonAge * courant = NULL;
@@ -102,7 +103,8 @@ void ajouterAgeVictime(ChainonAge ** debut, Victime victime){    //Double pointe
     }
   }
 }
-    
+
+
       
 void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre){
   if(//utilisateur demande la pyramide globale
