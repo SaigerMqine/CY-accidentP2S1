@@ -1,6 +1,8 @@
 #ifndef annee_h
 #define annee_h
 #define TAILLE 20
+#include <stdio.h>
+#include "fcommunes.h"
 
 typedef struct{
   int indemnes;
