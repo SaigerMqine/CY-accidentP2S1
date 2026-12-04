@@ -15,7 +15,7 @@ void creationTableau(DonneesAnnee tab[]){
 int chargerDonnees(const char* nomFichier, DonneesAnnee tab[]){
   FILE *f = fopen(nomFichier, "r");
   if(f == NULL){
-    printf("Erreur, impossible d'ouvrir le fichier %s.\n", nomFichier);
+    printf(ROUGE"Erreur, impossible d'ouvrir le fichier %s.\n", nomFichier);
       return -1;
   }
 
@@ -56,18 +56,22 @@ void afficherMenuAnnee(DonneesAnnee tab[]){
   do{
     printf("Saisir une annee a consulter (2005-2024) ou 0 pour quitter :\n");
     if( scanf(" %d", &annee) != 1){
-      printf("Erreur : veuillez saisir un nombre.\n");
+      printf(ROUGE"Erreur : veuillez saisir un nombre.\n");
       annee = -1;
       while (getchar() != '\n');
     }
     else{
       if(annee>=2005 && annee<=2024){
         int indice = annee - 2005;
-        printf("%d accidents\n", tab[indice].accidents);
-        printf("%d indemnes\n", tab[indice].indemnes);
-        printf("%d tues\n", tab[indice].tues);
-        printf("%d blesses graves\n", tab[indice].graves);
-        printf("%d blesses legers\n", tab[indice].legers);
+        printf(BLEU"┌───────────────────────────────────┐\n");
+        printf(BLEU"│ Annee %-27d │\n", annee);
+        printf(BLEU"├───────────────────────────────────┤\n");
+        printf(BLEU"│ %-10d accidents              │\n", tab[indice].accidents);
+        printf(BLEU"│ %-10d indemnes               │\n", tab[indice].indemnes);
+        printf(BLEU"│ %-10d tues                   │\n", tab[indice].tues);
+        printf(BLEU"│ %-10d blesses graves         │\n", tab[indice].graves);
+        printf(BLEU"│ %-10d blesses legers         │\n", tab[indice].legers);
+        printf(BLEU"└───────────────────────────────────┘\n");
       }
       else if(annee!=0){
       printf("Erreur : Saisir une annee entre (2005-2024).\n");
