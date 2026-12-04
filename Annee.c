@@ -74,7 +74,7 @@ void afficherMenuAnnee(DonneesAnnee tab[]){
         printf(BLEU"└───────────────────────────────────┘\n");
       }
       else if(annee!=0){
-      printf("Erreur : Saisir une annee entre (2005-2024).\n");
+      printf(ROUGE"Erreur : Saisir une annee entre (2005-2024).\n");
       }
     }
   }
