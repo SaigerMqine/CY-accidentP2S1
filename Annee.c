@@ -1,4 +1,4 @@
-#include "annee.h"
+#include "Annee.h"
 #include <stdio.h> 
 
 void creationTableau(DonneesAnnee tab[]){
@@ -13,7 +13,43 @@ void creationTableau(DonneesAnnee tab[]){
 }
 
 int chargerDonnees(const char* nomFichier, DonneesAnnee tab[]){
-}
+  FILE *f = fopen(nomFichier, "r");
+  if(f == NULL){
+    printf("Erreur, impossible d'ouvrir le fichier %s.\n", nomFichier);
+      return -1;
+  }
+
+  Victime vic;
+  int statut;
+  long long derniereCle = -1;
+
+  while((statut = recup_ligne(f, &vic)) != 0) {
+    if(statut == 1 && vic.annee >= 2005 && vic.annee <= 2024){
+      int indice = vic.annee - 2005;
+
+      long long cle = (long long)vic.annee * 100000000LL + vic.idCollision; //compter +1 accident seulement quand on change d'accident
+      if(cle != derniereCle){
+        tab[indice].accidents++;
+        derniereCle = cle;
+      }
+
+      if(vic.gravite == 1){
+          tab[indice].indemnes ++;
+      }
+      else if(vic.gravite == 2){
+          tab[indice].tues ++;
+      }
+      else if(vic.gravite == 3){
+          tab[indice].graves ++;
+      }
+      else if(vic.gravite == 4){
+          tab[indice].legers ++;
+      }
+      }
+    }
+fclose(f);
+return 0;
+  }
 
 void afficherMenuAnnee(DonneesAnnee tab[]){
   int annee = 0;
