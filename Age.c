@@ -232,7 +232,7 @@ void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
 }
 
 
-void menuFiltres(int *filtreType, int *filtreGenre) {
+void menuFiltresAge(int *filtreType, int *filtreGenre) {
   do {
     printf("\n--- TYPE D'UTILISATEUR ---\n");
     printf("0. Tous\n");
