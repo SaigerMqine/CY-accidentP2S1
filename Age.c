@@ -105,19 +105,167 @@ void ajouterAgeVictime(ChainonAge ** debut, Victime victime){    //Double pointe
 }
 
 
-      
-void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre){
-  if(//utilisateur demande la pyramide globale
-    printf("Voici la pyramide des zges globale :");
-    printf(
-  else if(//utilisateur demande conducteur
-    if 
-  else if //utilisateur demande
-  
+unsigned int compterVictimesFiltres()(ChainonAge *age, int filtreType, int filtreGenre) {
+  unsigned int total = 0;
+  if (filtreType == 0) {    //Tous les types
+    total += age->conducteur.homme;
+    total += age->conducteur.femme;
+    total += age->conducteur.autre;
+
+    total += age->passager.homme;
+    total += age->passager.femme;
+    total += age->passager.autre;
+
+    total += age->pieton.homme;
+    total += age->pieton.femme;
+    total += age->pieton.autre;
+  }
+  else if (filtreType == 1) {        //Que les conducteurs
+    total += age->conducteur.homme;
+    total += age->conducteur.femme;
+    total += age->conducteur.autre;
+  }else if (filtreType == 2) {        //Que les passagers
+    total += age->passager.homme;
+    total += age->passager.femme;
+    total += age->passager.autre;
+  }else if (filtreType == 3) {
+        total += age->pieton.homme;     //Que les pietons
+        total += age->pieton.femme;
+        total += age->pieton.autre;
+  }else if (filtreGenre == 1) {        //Que les hommes
+    total = 0;
+    if (filtreType == 0 || filtreType == 1){
+      total += age->conducteur.homme;
+    } else if (filtreType == 0 || filtreType == 2){
+            total += age->passager.homme;
+    }else if (filtreType == 0 || filtreType == 3){
+            total += age->pieton.homme;
+    }
+  }else if (filtreGenre == 2) {           //que les femmes
+    total = 0;
+    if (filtreType == 0 || filtreType == 1){
+      total += age->conducteur.femme;
+    }else if (filtreType == 0 || filtreType == 2){
+            total += age->passager.femme;
+    }else if (filtreType == 0 || filtreType == 3){
+            total += age->pieton.femme;
+    }
+  }else if (filtreGenre == 3) {
+    total = 0;
+    if (filtreType == 0 || filtreType == 1){
+      total += age->conducteur.autre;
+    }else if (filtreType == 0 || filtreType == 2){
+            total += age->passager.autre;
+    }else if (filtreType == 0 || filtreType == 3){
+            total += age->pieton.autre;
+    }
+  }
+  return total;
 }
 
-void afficherTrancheAge(Chainon *debut, int filtreType, int filtreGenre){
+      
+
+void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
+  if (debut == NULL) {
+      printf("Aucune statistique disponible.\n");
+      return;
+  }
+  unsigned int total = 0;
+  ChainonAge *courant = debut;
+  while (courant != NULL) {
+    total += compterVictimesFiltres(courant, filtreType, filtreGenre);
+    courant = courant->suivant;
+  }
+  if (total == 0) {
+      printf("Aucune victime ne correspond aux filtres.\n");
+      return;
+  } 
+  printf("\n========== PYRAMIDE DES AGES ==========\n");
+  printf("Nombre total de victimes : %u\n\n", total);
+  courant = debut;
+  while (courant != NULL) {
+    unsigned int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
+    if (nombre > 0) {
+      float pourcentage = nombre * 100.0 / total;
+      /*Utilisation ia pour pourcentage :
+         %.2f affiche le pourcentage avec 2 chiffres après la virgule
+         %% permet d'afficher le symbole %
+         %u affiche le nombre de victimes
+      */
+      printf("%d ans : %.2f%% (%u victimes)\n",courant->age, pourcentage, nombre);
+    }
+    courant = courant->suivant;
+  } printf("=======================================\n");
 }
+
+
+
+
+void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
+  unsigned int statistiques[7] = {0};
+  unsigned int total = 0;
+  ChainonAge *courant = debut;
+  while (courant != NULL) {
+    int categorie = categorieAge(courant->age);
+    unsigned int nombre = compterVictimesFiltrees(courant, filtreType, filtreGenre);
+    statistiques[categorie - 1] = statistiques[categorie - 1] + nombre;
+    total = total + nombre;
+    courant = courant->suivant;
+  }if (total == 0) {
+    printf("Aucune statistique disponible.\n");
+    return;
+  }char *noms[7] = {
+        "Enfance (0-12 ans)",
+        "Adolescence (13-17 ans)",
+        "Jeune adulte (18-25 ans)",
+        "Adulte (26-40 ans)",
+        "Adulte (41-60 ans)",
+        "Senior (61-80 ans)",
+        "Senior (81 ans et +)"
+    }printf("\n===== STATISTIQUES PAR TRANCHES D'AGE =====\n");
+    for (int i = 0; i < 7; i++) {
+      float pourcentage = statistiques[i] * 100.0 / total;
+      //pareil ia pour pourcentage
+      printf("%s : %u victimes, %.2f%%\n", noms[i], statistiques[i], pourcentage);
+    }
+    printf("===========================================\n");
+}
+
+
+void menuFiltres(int *filtreType, int *filtreGenre) {
+  do {
+    printf("\n--- TYPE D'UTILISATEUR ---\n");
+    printf("0. Tous\n");
+    printf("1. Conducteur\n");
+    printf("2. Passager\n");
+    printf("3. Pieton\n");
+    printf("Votre choix : ");
+    if (scanf("%d", filtreType) != 1) {
+      printf("Saisie invalide.\n");
+      int c;
+      while ((c = getchar()) != '\n' && c != EOF);
+      *filtreType = -1;
+      continue;
+    }
+
+  } while (*filtreType < 0 || *filtreType > 3);
+  do {
+    printf("\n--- GENRE ---\n");
+    printf("0. Tous\n");
+    printf("1. Homme\n");
+    printf("2. Femme\n");
+    printf("3. Autre\n");
+    printf("Votre choix : ");
+    if (scanf("%d", filtreGenre) != 1) {
+      printf("Saisie invalide.\n");
+      int c;
+      while ((c = getchar()) != '\n' && c != EOF);
+      *filtreGenre = -1;
+      continue;
+    }
+  } while (*filtreGenre < 0 || *filtreGenre > 3);
+}
+
     
 executeAge(){
 }
