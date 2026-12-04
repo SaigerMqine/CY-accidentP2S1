@@ -28,7 +28,7 @@ typedef struct{
 
 
 
-int lire_ligne(File *file, victime *victime);
+int recup_ligne(FILE *file, Victime *victime);
 int verifint();
 
 #endif
