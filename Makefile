@@ -1,4 +1,4 @@
-all: exec
+all: crashTech
 
 fcommunes.o: fcommunes.c fcommunes.h
 	gcc -c fcommunes.c -o fcommunes.o
@@ -15,9 +15,9 @@ Annee.o: Annee.c Annee.h
 main.o: main.c Annee.h Age.h AVL.h fcommunes.h
 	gcc -c main.c -o main.o
 
-exec: main.o Annee.o Age.o AVL.o fcommunes.o
-	gcc main.o Annee.o Age.o AVL.o fcommunes.o -o exec
+crashTech: main.o Annee.o Age.o AVL.o fcommunes.o
+	gcc main.o Annee.o Age.o AVL.o fcommunes.o -o crashTech
 
 clean:
-	rm exec
+	rm crashTech
 	rm *.o
