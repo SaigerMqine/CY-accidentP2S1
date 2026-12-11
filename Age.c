@@ -269,6 +269,7 @@ void executeAge(FILE* f){
 
     if (choix == 1) {
       menuFiltresAge(&filtreType, &filtreGenre);
+      printf(VERT"\nFiltre bien appliqué\n\n");
     } else if (choix == 2) {
       afficherPyramideAge(debut, filtreType, filtreGenre);
     } else if (choix == 3) {
