@@ -64,14 +64,14 @@ void afficherMenuAnnee(DonneesAnnee tab[]){
       if(annee>=2005 && annee<=2024){
         int indice = annee - 2005;
         printf(BLEU"┌───────────────────────────────────┐\n");
-        printf(BLEU"│ Annee %-27d │\n", annee);
-        printf(BLEU"├───────────────────────────────────┤\n");
-        printf(BLEU"│ %-10d accidents              │\n", tab[indice].accidents);
-        printf(BLEU"│ %-10d indemnes               │\n", tab[indice].indemnes);
-        printf(BLEU"│ %-10d tues                   │\n", tab[indice].tues);
-        printf(BLEU"│ %-10d blesses graves         │\n", tab[indice].graves);
-        printf(BLEU"│ %-10d blesses legers         │\n", tab[indice].legers);
-        printf(BLEU"└───────────────────────────────────┘\n"RESET);
+        printf("│ Annee %-27d │\n", annee);
+        printf("├───────────────────────────────────┤\n");
+        printf("│ %-10d accidents              │\n", tab[indice].accidents);
+        printf("│ %-10d indemnes               │\n", tab[indice].indemnes);
+        printf("│ %-10d tues                   │\n", tab[indice].tues);
+        printf("│ %-10d blesses graves         │\n", tab[indice].graves);
+        printf("│ %-10d blesses legers         │\n", tab[indice].legers);
+        printf("└───────────────────────────────────┘\n"RESET);
       }
       else if(annee!=0){
       printf(ROUGE"Erreur : Saisir une annee entre (2005-2024).\n"RESET);
