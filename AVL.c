@@ -272,7 +272,7 @@ void afficherAccident(pArbre a){
 	    saut = saut + 1;
 	    vtmp = vtmp->suivant;
 	    if(vtmp != NULL){
-	            printf("│\n├──────────────────────────────────────────────┤\n");
+	            printf("├──────────────────────────────────────────────┤\n");
 	    }
 	      
 	}
