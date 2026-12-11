@@ -182,7 +182,10 @@ void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
       printf("Aucune victime ne correspond aux filtres.\n");
       return;
   } 
-  printf("\n========== PYRAMIDE DES AGES ==========\n");
+  printf(BLEU "┌──────────────────────────────────────────────┐\n");
+  printf("        Pyramides des âges        ");
+  printf("├──────────────────────────────────────────────┤\n");
+  printf("├──────────────────────────────────────────────┤\n");
   printf("Nombre total de victimes : %u\n\n", total);
   courant = debut;
   while (courant != NULL) {
@@ -197,7 +200,7 @@ void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
       printf("%d ans : %.2f%% (%u victimes)\n",courant->age, pourcentage, nombre);
     }
     courant = courant->suivant;
-  } printf("=======================================\n");
+  } printf("└──────────────────────────────────────────────┘\n"RESET);
 }
 
 
@@ -214,7 +217,7 @@ void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
     total = total + nombre;
     courant = courant->suivant;
   }if (total == 0) {
-    printf("Aucune statistique disponible.\n");
+    printf(ROUGE"Aucune statistique disponible.\n"RESET);
     return;
   }char *noms[7] = {
         "Enfance (0-12 ans)",
@@ -224,13 +227,16 @@ void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
         "Adulte (41-60 ans)",
         "Senior (61-80 ans)",
         "Senior (81 ans et +)"
-    }printf("\n===== STATISTIQUES PAR TRANCHES D'AGE =====\n");
+    }
+    printf(BLEU "┌──────────────────────────────────────────────┐\n");
+    printf("        Statistiques par tranches d'âges           ");
+    printf("├──────────────────────────────────────────────┤\n");
     for (int i = 0; i < 7; i++) {
       float pourcentage = statistiques[i] * 100.0 / total;
       //pareil ia pour pourcentage
       printf("%s : %u victimes, %.2f%%\n", noms[i], statistiques[i], pourcentage);
     }
-    printf("===========================================\n");
+    printf("└──────────────────────────────────────────────┘\n"RESET);
 }
 
 
