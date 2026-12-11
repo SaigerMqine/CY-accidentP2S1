@@ -286,7 +286,7 @@ void libererListeAge(ChainonAge *debut) {
     
 void executeAge(FILE* f){
   if (f==NULL){
-    printf(ROUGE"Erreur : fichier non valide\n");
+    printf(ROUGE"Erreur : fichier non valide\n"RESET);
     exit(1);
   }
   ChainonAge *debut = NULL;
