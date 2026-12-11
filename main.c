@@ -15,7 +15,7 @@ int main(int argc, char *argv[]) {
     if(strcmp(argv[1], "YEAR_DATA") == 0){
         FILE *f = fopen(argv[2], "r");
         if (f==NULL) {
-            printf("Erreur ouverture fichier\n");
+            printf(ROUGE"Erreur ouverture fichier\n"RESET);
             exit(1);
         }
         executerModeAnnee(argv[2]);
@@ -23,7 +23,7 @@ int main(int argc, char *argv[]) {
     else if(strcmp(argv[1], "AGE_DATA") == 0){
         FILE *f = fopen(argv[2], "r");
         if (f==NULL) {
-            printf("Erreur ouverture fichier\n");
+            printf(ROUGE"Erreur ouverture fichier\n"RESET);
             exit(1);
         }
         executeAge(f);
@@ -31,13 +31,13 @@ int main(int argc, char *argv[]) {
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
         FILE *f = fopen(argv[2], "r");
         if (f==NULL) {
-            printf("Erreur ouverture fichier\n");
+            printf(ROUGE"Erreur ouverture fichier\n"RESET);
             exit(1);
         }
         menu(f);
     }
     else{
-        printf("Mode inconnu.    Utilisez YEAR_DATA; AGE_DATA ou CRASH_DATA\n");
+        printf(ROUGE"Mode inconnu.    Utilisez YEAR_DATA; AGE_DATA ou CRASH_DATA\n"RESET);
     }
     return 0;
 }
