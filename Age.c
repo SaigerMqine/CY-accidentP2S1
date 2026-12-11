@@ -82,7 +82,6 @@ void ajouterAgeVictime(ChainonAge ** debut, Victime victime){    //Double pointe
   ChainonAge * courant = NULL;
   ChainonAge * nouveau = NULL;
   if(victime.age < 0 || victime.age > 130){  //Copie donc pas victime->age
-    printf("L'âge n'est pas valide\n");    
     return;
   }else if(*debut == NULL|| victime.age < (*debut)->age) {
     nouveau = creerChainonAge(victime.age);
@@ -107,8 +106,8 @@ void ajouterAgeVictime(ChainonAge ** debut, Victime victime){    //Double pointe
 }
 
 
-unsigned int compterVictimesFiltres(ChainonAge *age, int filtreType, int filtreGenre) {
-  unsigned int total = 0;
+int compterVictimesFiltres(ChainonAge *age, int filtreType, int filtreGenre) {
+  int total = 0;
   if (filtreType == 0) {    //Tous les types
     total += age->conducteur.homme;
     total += age->conducteur.femme;
@@ -172,7 +171,7 @@ void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
       printf("Aucune statistique disponible.\n");
       return;
   }
-  unsigned int total = 0;
+  int total = 0;
   ChainonAge *courant = debut;
   while (courant != NULL) {
     total += compterVictimesFiltres(courant, filtreType, filtreGenre);
@@ -189,7 +188,7 @@ void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
   printf("Nombre total de victimes : %u\n\n", total);
   courant = debut;
   while (courant != NULL) {
-    unsigned int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
+    int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
     if (nombre > 0) {
       float pourcentage = nombre * 100.0 / total;
       /*Utilisation ia pour pourcentage :
@@ -207,12 +206,12 @@ void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
 
 
 void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
-  unsigned int statistiques[7] = {0};
-  unsigned int total = 0;
+  int statistiques[7] = {0};
+  int total = 0;
   ChainonAge *courant = debut;
   while (courant != NULL) {
     int categorie = categorieAge(courant->age);
-    unsigned int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
+    int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
     statistiques[categorie - 1] = statistiques[categorie - 1] + nombre;
     total = total + nombre;
     courant = courant->suivant;
@@ -325,11 +324,5 @@ void executeAge(FILE* f){
   libererListeAge(debut);
 
 }
-
-
-
-
-
-
 
 
