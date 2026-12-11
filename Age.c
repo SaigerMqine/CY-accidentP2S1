@@ -147,13 +147,14 @@ void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
   printf(BLEU "┌──────────────────────────────────────────────┐\n");
   printf("│              Pyramide des ages               │\n");
   printf("├──────────────────────────────────────────────┤\n");
-  printf("Nombre total de victimes : %d\n\n", total);
+  printf("│ Nombre total de victimes : %-17d │\n", total);
+  printf("├──────────────────────────────────────────────┤\n");
   courant = debut;
   while (courant != NULL) {
     int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
     if (nombre > 0) {
       float pourcentage = nombre * 100.0 / total;
-      printf("%d ans : %.2f%% (%d victimes)\n",courant->age, pourcentage, nombre);
+     printf("│ %3d ans : %6.2f%% (%7d victimes)         │\n", courant->age, pourcentage, nombre);
     }
     courant = courant->suivant;
   } printf("└──────────────────────────────────────────────┘\n"RESET);
@@ -184,14 +185,14 @@ void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
         "Senior (61-80 ans)",
         "Senior (81 ans et +)"
     };
-    printf(BLEU "┌──────────────────────────────────────────────┐\n");
-    printf("│       Statistiques par tranches d'ages       │\n");
-    printf("├──────────────────────────────────────────────┤\n");
+    printf(BLEU "┌──────────────────────────────────────────────────────┐\n");
+    printf("│           Statistiques par tranches d'ages           │\n");
+    printf("├──────────────────────────────────────────────────────┤\n");
     for (int i = 0; i < 7; i++) {
       float pourcentage = statistiques[i] * 100.0 / total;
-      printf("%s : %d victimes, %.2f%%\n", noms[i], statistiques[i], pourcentage);
+      printf("│ %-24s : %7d victimes, %6.2f%% │\n", noms[i], statistiques[i], pourcentage);
     }
-    printf("└──────────────────────────────────────────────┘\n"RESET);
+    printf("└──────────────────────────────────────────────────────┘\n" RESET);
 }
 
 
