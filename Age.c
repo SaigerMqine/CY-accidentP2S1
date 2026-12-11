@@ -291,8 +291,8 @@ void executeAge(FILE* f){
   }
   ChainonAge *debut = NULL;
   Victime victime;
-  int retour = recup_ligne(f, &victime);     
-  while (retour!= 0) {
+  int retour;     
+  while ((retour = recup_ligne(f, &victime)) != 0) {
     if (retour == 1) {
       ajouterAgeVictime(&debut, victime);
     } 
@@ -324,8 +324,6 @@ void executeAge(FILE* f){
   } while (choix != 0);
   libererListeAge(debut);
 
-  
-    exit(2);
 }
 
 
