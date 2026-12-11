@@ -36,7 +36,7 @@ int verifint(){
             return d;
         }
         else{
-            printf("L entree n est pas valide, tape un entier :'\n'");
+            printf(ROUGE"L'entrée n est pas valide, tape un entier : "RESET);
             while ((c = getchar()) !=  '\n'  && c != EOF);
         }
     }
