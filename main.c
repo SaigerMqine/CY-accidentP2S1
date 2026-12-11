@@ -8,7 +8,7 @@
 int main(int argc, char *argv[]) {
 
     if (argc != 3) {
-        printf("Erreur : Nombre d'arguments non valide : %s CRASH_DATA/AGE_DATA/YEAR_DATA fichier.csv\n", argv[0]);
+        printf(ROUGE"\nErreur : Nombre d'arguments non valide : %s CRASH_DATA/AGE_DATA/YEAR_DATA fichier.csv\n"RESET, argv[0]);
         return 1;
     }
 
