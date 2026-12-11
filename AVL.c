@@ -211,6 +211,7 @@ void afficherAccident(pArbre a){
 	}
 	int annee = (int)(a->yearId / 100000000LL);
         int id = (int)(a->yearId % 100000000LL);
+        char t[30];
 	printf(BLEU "┌──────────────────────────────────────────────┐\n");
 	if(id > 99){
                 printf("│%d      Id %d                              │\n", annee, id);
@@ -229,11 +230,44 @@ void afficherAccident(pArbre a){
 	int n = 1;
 	int c = 1;
 	while(vtmp != NULL){
+	    if(vtmp->trajet <=0){
+	        strcpy(t, "Non Renseigné");
+	        printf("│                  %s                │\n", t);
+	    }
+	    if(vtmp->trajet == 1){
+	        strcpy(t, "Domicile - travail");
+	        printf("│                %s            │\n", t);
+	    }
+	    if(vtmp->trajet == 2){
+	        strcpy(t, "Domicile - ecole");
+	        printf("│                %s          │\n", t);
+	    }
+	    if(vtmp->trajet == 3){
+	        strcpy(t, "Courses");
+	        printf("│                    %s                   │\n", t);
+	    }
+	    if(vtmp->trajet == 4){
+	        strcpy(t, "Déplacement professionnel");
+	        printf("│                %s          │\n", t);
+	    }
+	    if(vtmp->trajet == 5){
+	        strcpy(t, "loisirs");
+	        printf("│                    %s                   │\n", t);
+	    }
+	    if(vtmp->trajet >= 6){
+	        strcpy(t, "Déplacement autre");
+	        printf("│                %s            │\n", t);
+	    }
 	    printf("│Vehicule %d: ", n);
 	    pVic victemp = vtmp->victimes;
-		int saut = 0;
+	    int saut = 0;
 	    while(victemp != NULL){
-		printf("-Victime %d    ", c);
+	        if(saut == 0){
+		    printf("-Victime %d    ", c);
+		}
+		if(saut == 1){
+		    printf("│            -Victime %d    ", c);
+		}
 		if(victemp->age < 10){
 	                printf("%d ans               │\n│             ", victemp->age);
 	        }
@@ -250,26 +284,26 @@ void afficherAccident(pArbre a){
 	            printf("             genre non renseigné\n│          ");
 	        }
 	        if(victemp->gravite == 1){
-	            printf("             indemne             │\n");
-	            printf("│                                              │\n");
+	            printf(VERT"             indemne             "BLEU);
+	            printf("│\n│                                              │\n");
 	        }
 	        else if(victemp->gravite == 2){
-	            printf("             tué                          │\n");
-	            printf("│                                              │\n");
+	            printf(ROUGE"             tué                 "BLEU);
+	            printf("│\n│                                              │\n");
 	        }
 	        else if(victemp->gravite == 3){
-	            printf("             blessé grave        │\n");
-	            printf("│                                              │\n");
+	            printf(ORANGE"             blessé grave        "BLEU);
+	            printf("│\n│                                              │\n");
 	        }
 	        else{
-	            printf("             blessé léger        │\n");
-	            printf("│                                              │\n");
+	            printf(JAUNE"             blessé léger        "BLEU);
+	            printf("│\n│                                              │\n");
 	        }
 	        c = c+1;
 	        victemp = victemp->suivant;
+	        saut = 1;
 	    }
 	    n = n+1;
-	    saut = saut + 1;
 	    vtmp = vtmp->suivant;
 	    if(vtmp != NULL){
 	            printf("├──────────────────────────────────────────────┤\n");
@@ -283,7 +317,7 @@ void afficherAccident(pArbre a){
 void menu(FILE* f){
     printf("\n------------------------------------------------------------------\n");
     printf("------------------------------------------------------------------\n");
-    printf("Bienvenue sur le mode CRASH_DATA\n");
+    printf(GRAS "Bienvenue sur le mode CRASH_DATA\n\n"RESET);
     
     
     printf("Construction de l'AVL...\n");
@@ -293,22 +327,31 @@ void menu(FILE* f){
         printf(ROUGE"L'AVL est vide.\n"RESET);
         exit(11);
     }
-    printf(VERT"Construction terminée.\n"RESET);
-    
-    int x, y;
-    
-    printf("Donnez l'année de l'accident a rechercher : ");
-    x = verifint();
-    while(x < 2005 || x > 2024){
-            printf(ROUGE"\nCette année n'est pas dans les données\nChoisissez entre 2005 et 2024\n"RESET);
-            x = verifint();
+    printf(VERT"Construction terminée.\n\n"RESET);
+    int u = 1;
+    while(u == 1){
+        int x, y;
+        
+        printf("Donnez l'année de l'accident a rechercher : ");
+        x = verifint();
+        while(x < 2005 || x > 2024){
+                printf(ROUGE"\nCette année n'est pas dans les données\nChoisissez entre 2005 et 2024\n"RESET);
+                x = verifint();
+        }
+        printf("\nDonnez l'id de l'accident a rechercher : ");
+        y = verifint();
+        
+        pArbre cible = rechercheAVL(arbre, x, y);
+	    
+        afficherAccident(cible);
+        
+        printf("Voulez vous rechercher un autre accident ?\nTapez 1 pour oui ou 0 pour non\n");
+        u = verifint();
+        while(u != 1 && u!=0){
+                printf(ROUGE"\nErreur : Tapez '1' pour continuer ou '0' pour quitter\n"RESET);
+                x = verifint();
+        }
     }
-    printf("\nDonnez l'id de l'accident a rechercher : ");
-    y = verifint();
-    
-    pArbre cible = rechercheAVL(arbre, x, y);
-	
-    afficherAccident(cible);
 }
 
 
