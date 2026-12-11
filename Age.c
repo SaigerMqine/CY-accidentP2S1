@@ -107,7 +107,7 @@ void ajouterAgeVictime(ChainonAge ** debut, Victime victime){    //Double pointe
 }
 
 
-unsigned int compterVictimesFiltres()(ChainonAge *age, int filtreType, int filtreGenre) {
+unsigned int compterVictimesFiltres(ChainonAge *age, int filtreType, int filtreGenre) {
   unsigned int total = 0;
   if (filtreType == 0) {    //Tous les types
     total += age->conducteur.homme;
