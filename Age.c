@@ -153,12 +153,7 @@ void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
     int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
     if (nombre > 0) {
       float pourcentage = nombre * 100.0 / total;
-      /*Utilisation ia pour pourcentage :
-         %.2f affiche le pourcentage avec 2 chiffres après la virgule
-         %% permet d'afficher le symbole %
-         %u affiche le nombre de victimes
-      */
-      printf("%d ans : %.2f%% (%u victimes)\n",courant->age, pourcentage, nombre);
+      printf("%d ans : %.2f%% (%d victimes)\n",courant->age, pourcentage, nombre);
     }
     courant = courant->suivant;
   } printf("└──────────────────────────────────────────────┘\n"RESET);
@@ -194,8 +189,7 @@ void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
     printf("├──────────────────────────────────────────────┤\n");
     for (int i = 0; i < 7; i++) {
       float pourcentage = statistiques[i] * 100.0 / total;
-      //pareil ia pour pourcentage
-      printf("%s : %u victimes, %.2f%%\n", noms[i], statistiques[i], pourcentage);
+      printf("%s : %d victimes, %.2f%%\n", noms[i], statistiques[i], pourcentage);
     }
     printf("└──────────────────────────────────────────────┘\n"RESET);
 }
