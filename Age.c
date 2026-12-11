@@ -1,3 +1,5 @@
+#include "Age.h"
+
 ChainonAge *creerChainonAge(int age) {
   ChainonAge *nouveau = malloc(sizeof(ChainonAge));
   if (nouveau == NULL) {
