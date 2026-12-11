@@ -274,8 +274,57 @@ void menuFiltresAge(int *filtreType, int *filtreGenre) {
   } while (*filtreGenre < 0 || *filtreGenre > 3);
 }
 
+
+void libererListeAge(ChainonAge *debut) {
+  ChainonAge *courant = debut;
+  while (courant != NULL) {
+    ChainonAge *suivant = courant->suivant;
+    free(courant);
+    courant = suivant;
+  }
+}
     
 void executeAge(FILE* f){
+  if (f==NULL){
+    printf(ROUGE"Erreur : fichier non valide\n");
+    exit(1);
+  }
+  ChainonAge *debut = NULL;
+  Victime victime;
+  int retour = recup_ligne(f, &victime);     
+  while (retour!= 0) {
+    if (retour == 1) {
+      ajouterAgeVictime(&debut, victime);
+    } 
+  } fclose(f);
+  int filtreType = 0;
+  int filtreGenre = 0;
+  int choix = 0;
+  do {
+    printf(BLEU "┌──────────────────────────────────────────────┐\n");
+    printf("                      Menu age_data                   \n");
+    printf("├──────────────────────────────────────────────┤\n");
+    printf("│1. Filtrer                                            │\n");
+    printf("│2. Afficher la pyramide des ages                      │\n");
+    printf("│3. Afficher par tranches d'age                        │\n");
+    printf("│0. Quitter                                            │\n");
+    printf("└──────────────────────────────────────────────┘\n"RESET);
+    printf("Votre choix : ");
+    choix = verifint();
+
+    if (choix == 1) {
+      menuFiltresAge(&filtreType, &filtreGenre);
+    } else if (choix == 2) {
+      afficherPyramideAge(debut, filtreType, filtreGenre);
+    } else if (choix == 3) {
+      afficherTrancheAge(debut, filtreType, filtreGenre);
+    } else if (choix != 0) {
+      printf("Choix invalide.\n");
+    }
+  } while (choix != 0);
+  libererListeAge(debut);
+
+  
     exit(2);
 }
 
