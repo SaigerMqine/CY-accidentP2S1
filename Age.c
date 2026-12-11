@@ -209,7 +209,7 @@ void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
   ChainonAge *courant = debut;
   while (courant != NULL) {
     int categorie = categorieAge(courant->age);
-    unsigned int nombre = compterVictimesFiltrees(courant, filtreType, filtreGenre);
+    unsigned int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
     statistiques[categorie - 1] = statistiques[categorie - 1] + nombre;
     total = total + nombre;
     courant = courant->suivant;
@@ -269,9 +269,9 @@ void menuFiltresAge(int *filtreType, int *filtreGenre) {
 }
 
     
-executeAge(){
+void executeAge(FILE* f){
+    exit(2);
 }
-
 
 
 
