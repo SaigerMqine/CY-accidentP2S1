@@ -32,7 +32,7 @@ int verifint(){
     int d=0;
     char c;
     while(1){
-        if(scanf("%d%c", &d, &c) == 2 && c ==  '\n' ){ 
+        if(scanf("%d%c", &d, &c) == 2 && c ==  \n ){ 
             return d;
         }
         else{
