@@ -1,36 +1,43 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
 #include "AVL.h"
 #include "Age.h"
 #include "Annee.h"
 
-int main(int argc, char *argv[]){
+int main(int argc, char *argv[]) {
+
+    if (argc != 3) {
+        printf("Erreur : Nombre d'arguments non valide : %s CRASH_DATA/AGE_DATA/YEAR_DATA fichier.csv\n", argv[0]);
+        return 1;
+    }
 
     if(strcmp(argv[1], "YEAR_DATA") == 0){
-        FILE *f = fopen ("cy_crash_tech_small_shuffled.csv", "r");
+        FILE *f = fopen(argv[2], "r");
         if (f==NULL) {
             printf("Erreur ouverture fichier\n");
             exit(1);
         }
-        Annee(argv[2]);
+        executerModeAnnee(argv[2]);
     }
     else if(strcmp(argv[1], "AGE_DATA") == 0){
-        FILE *f = fopen ("cy_crash_tech_small_shuffled.csv", "r");
+        FILE *f = fopen(argv[2], "r");
         if (f==NULL) {
             printf("Erreur ouverture fichier\n");
             exit(1);
         }
-        executeAge(argv[2]);
+        executeAge(f);
     }
     else if(strcmp(argv[1], "CRASH_DATA") == 0){
-        FILE *f = fopen ("cy_crash_tech_small_shuffled.csv", "r");
+        FILE *f = fopen(argv[2], "r");
         if (f==NULL) {
             printf("Erreur ouverture fichier\n");
             exit(1);
         }
-        AVL(argv[2]);
+        menu(f);
     }
     else{
-        printf("Mode inconnu.    Réssayez avec "YEAR_DATA"; "AGE_DATA" ou "CRASH_DATA"\n");
+        printf("Mode inconnu.    Utilisez YEAR_DATA; AGE_DATA ou CRASH_DATA\n");
     }
-    fclose(f);
     return 0;
 }
