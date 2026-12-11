@@ -23,7 +23,7 @@ int chargerDonnees(const char* nomFichier, DonneesAnnee tab[]){
   int statut;
   long long derniereCle = -1;
 
-  while((statut = recup_ligne(f, &vic)) != 0) {
+  while((statut = recup_ligne(f, &vic)) != 0){
     if(statut == 1 && vic.annee >= 2005 && vic.annee <= 2024){
       int indice = vic.annee - 2005;
 
