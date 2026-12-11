@@ -227,7 +227,7 @@ void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
         "Adulte (41-60 ans)",
         "Senior (61-80 ans)",
         "Senior (81 ans et +)"
-    }
+    };
     printf(BLEU "┌──────────────────────────────────────────────┐\n");
     printf("        Statistiques par tranches d'âges           ");
     printf("├──────────────────────────────────────────────┤\n");
