@@ -108,62 +108,25 @@ void ajouterAgeVictime(ChainonAge ** debut, Victime victime){    //Double pointe
 
 int compterVictimesFiltres(ChainonAge *age, int filtreType, int filtreGenre) {
   int total = 0;
-  if (filtreType == 0) {    //Tous les types
-    total += age->conducteur.homme;
-    total += age->conducteur.femme;
-    total += age->conducteur.autre;
 
-    total += age->passager.homme;
-    total += age->passager.femme;
-    total += age->passager.autre;
+  if (filtreType == 0 || filtreType == 1) {
+    if (filtreGenre == 0 || filtreGenre == 1) total += age->conducteur.homme;
+    if (filtreGenre == 0 || filtreGenre == 2) total += age->conducteur.femme;
+    if (filtreGenre == 0 || filtreGenre == 3) total += age->conducteur.autre;
+  }
+  if (filtreType == 0 || filtreType == 2) {
+    if (filtreGenre == 0 || filtreGenre == 1) total += age->passager.homme;
+    if (filtreGenre == 0 || filtreGenre == 2) total += age->passager.femme;
+    if (filtreGenre == 0 || filtreGenre == 3) total += age->passager.autre;
+  }
+  if (filtreType == 0 || filtreType == 3) {
+    if (filtreGenre == 0 || filtreGenre == 1) total += age->pieton.homme;
+    if (filtreGenre == 0 || filtreGenre == 2) total += age->pieton.femme;
+    if (filtreGenre == 0 || filtreGenre == 3) total += age->pieton.autre;
+  }
 
-    total += age->pieton.homme;
-    total += age->pieton.femme;
-    total += age->pieton.autre;
-  }
-  else if (filtreType == 1) {        //Que les conducteurs
-    total += age->conducteur.homme;
-    total += age->conducteur.femme;
-    total += age->conducteur.autre;
-  }else if (filtreType == 2) {        //Que les passagers
-    total += age->passager.homme;
-    total += age->passager.femme;
-    total += age->passager.autre;
-  }else if (filtreType == 3) {
-        total += age->pieton.homme;     //Que les pietons
-        total += age->pieton.femme;
-        total += age->pieton.autre;
-  }else if (filtreGenre == 1) {        //Que les hommes
-    total = 0;
-    if (filtreType == 0 || filtreType == 1){
-      total += age->conducteur.homme;
-    } else if (filtreType == 0 || filtreType == 2){
-            total += age->passager.homme;
-    }else if (filtreType == 0 || filtreType == 3){
-            total += age->pieton.homme;
-    }
-  }else if (filtreGenre == 2) {           //que les femmes
-    total = 0;
-    if (filtreType == 0 || filtreType == 1){
-      total += age->conducteur.femme;
-    }else if (filtreType == 0 || filtreType == 2){
-            total += age->passager.femme;
-    }else if (filtreType == 0 || filtreType == 3){
-            total += age->pieton.femme;
-    }
-  }else if (filtreGenre == 3) {
-    total = 0;
-    if (filtreType == 0 || filtreType == 1){
-      total += age->conducteur.autre;
-    }else if (filtreType == 0 || filtreType == 2){
-            total += age->passager.autre;
-    }else if (filtreType == 0 || filtreType == 3){
-            total += age->pieton.autre;
-    }
-  }
   return total;
 }
-
       
 
 void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
@@ -182,10 +145,9 @@ void afficherPyramideAge(ChainonAge *debut, int filtreType, int filtreGenre) {
       return;
   } 
   printf(BLEU "┌──────────────────────────────────────────────┐\n");
-  printf("        Pyramides des âges        ");
+  printf("│              Pyramide des ages               │\n");
   printf("├──────────────────────────────────────────────┤\n");
-  printf("├──────────────────────────────────────────────┤\n");
-  printf("Nombre total de victimes : %u\n\n", total);
+  printf("Nombre total de victimes : %d\n\n", total);
   courant = debut;
   while (courant != NULL) {
     int nombre = compterVictimesFiltres(courant, filtreType, filtreGenre);
@@ -228,7 +190,7 @@ void afficherTrancheAge(ChainonAge *debut, int filtreType, int filtreGenre) {
         "Senior (81 ans et +)"
     };
     printf(BLEU "┌──────────────────────────────────────────────┐\n");
-    printf("        Statistiques par tranches d'âges           ");
+    printf("│       Statistiques par tranches d'ages       │\n");
     printf("├──────────────────────────────────────────────┤\n");
     for (int i = 0; i < 7; i++) {
       float pourcentage = statistiques[i] * 100.0 / total;
@@ -301,13 +263,13 @@ void executeAge(FILE* f){
   int choix = 0;
   do {
     printf(BLEU "┌──────────────────────────────────────────────┐\n");
-    printf("                      Menu age_data                   \n");
+    printf("│                Menu age_data                 │\n");
     printf("├──────────────────────────────────────────────┤\n");
-    printf("│1. Filtrer                                            │\n");
-    printf("│2. Afficher la pyramide des ages                      │\n");
-    printf("│3. Afficher par tranches d'age                        │\n");
-    printf("│0. Quitter                                            │\n");
-    printf("└──────────────────────────────────────────────┘\n"RESET);
+    printf("│ 1. Filtrer                                   │\n");
+    printf("│ 2. Afficher la pyramide des ages             │\n");
+    printf("│ 3. Afficher par tranches d'age               │\n");
+    printf("│ 0. Quitter                                   │\n");
+    printf("└──────────────────────────────────────────────┘\n" RESET);
     printf("Votre choix : ");
     choix = verifint();
 
